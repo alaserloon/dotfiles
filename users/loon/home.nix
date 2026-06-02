@@ -12,8 +12,8 @@
     ../../programs/zellij
   ];
 
-  home.username = "loon";
-  home.homeDirectory = "/home/loon";
+  home.username = "lizzy";
+  home.homeDirectory = "/home/lizzy";
 
   home.pointerCursor = {
     name = "Bibata-Modern-Ice";

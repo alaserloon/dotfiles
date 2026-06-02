@@ -189,7 +189,7 @@
 
       # General Settings
       general = {
-        avatarImage = "/home/loon/.face";
+        avatarImage = "/home/lizzy/.face";
         dimmerOpacity = 0.2;
         showScreenCorners = false;
         forceBlackScreenCorners = false;

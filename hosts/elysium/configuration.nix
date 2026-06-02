@@ -159,13 +159,6 @@
     XCURSOR_SIZE = "22";
   };
 
-
-  fileSystems."/media-pool" = {
-    device = "192.168.50.39:/media-pool";
-    fsType = "nfs";
-    options = [ "x-systemd.automount" "noauto" ];
-  };
-
   nixpkgs.config.cudaSupport = true;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

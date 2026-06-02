@@ -29,15 +29,15 @@
     ,
     }:
     {
-      nixosConfigurations.asphodel = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.elysium = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
-          ./hosts/asphodel/configuration.nix
+          ./hosts/elysium/configuration.nix
           home-manager.nixosModules.home-manager
           {
             home-manager.backupFileExtension = "bak";
             home-manager.extraSpecialArgs = { inherit inputs; };
-            home-manager.users.loon = import ./users/loon/home.nix;
+            home-manager.users.lizzy = import ./users/lizzy/home.nix;
             home-manager.sharedModules = [
               niri-nix.homeModules.default
               noctalia.homeModules.default

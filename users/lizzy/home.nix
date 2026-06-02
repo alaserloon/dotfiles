@@ -44,6 +44,7 @@
     fzf
     gh
     git
+    imv
     jq
     kdePackages.kate
     kitty
@@ -59,6 +60,7 @@
     prismlauncher
     ripgrep
     starship
+    unzip
     yazi
     zoxide
   ];

@@ -5,38 +5,35 @@
 
 {
   imports =
-    [
-      (modulesPath + "/installer/scan/not-detected.nix")
+    [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    {
-      device = "/dev/disk/by-uuid/7173b9d6-1f59-418b-9530-7565bb5ca3fa";
+    { device = "/dev/disk/by-uuid/4bb36fa2-76e7-47ab-ab6f-37656c93b34e";
       fsType = "btrfs";
       options = [ "subvol=@" ];
     };
 
   fileSystems."/home" =
-    {
-      device = "/dev/disk/by-uuid/7173b9d6-1f59-418b-9530-7565bb5ca3fa";
+    { device = "/dev/disk/by-uuid/4bb36fa2-76e7-47ab-ab6f-37656c93b34e";
       fsType = "btrfs";
       options = [ "subvol=@home" ];
     };
 
   fileSystems."/boot" =
-    {
-      device = "/dev/disk/by-uuid/664C-E04E";
+    { device = "/dev/disk/by-uuid/F109-E5B6";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   swapDevices =
-    [{ device = "/dev/disk/by-uuid/373248a0-cd6d-4963-a681-75bbbb55aab9"; }];
+    [ { device = "/dev/disk/by-uuid/dc30dc46-709e-4918-96ee-0e29922fc26e"; }
+    ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

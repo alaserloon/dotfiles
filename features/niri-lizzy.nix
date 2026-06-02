@@ -16,6 +16,10 @@
           };
           numlock._args = [ ];
         };
+        mouse = {
+          accel-speed = 0.25;
+          accel-profile = "flat";
+        };
         focus-follows-mouse._args = [ ];
         tablet = {
           map-to-output._args = [ "HDMI-A-1" ];
