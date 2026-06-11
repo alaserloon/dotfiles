@@ -18,6 +18,12 @@
       url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =
@@ -26,7 +32,7 @@
     , home-manager
     , niri-nix
     , noctalia
-    ,
+    , spicetify-nix
     }:
     {
       nixosConfigurations.elysium = nixpkgs.lib.nixosSystem {
@@ -41,6 +47,7 @@
             home-manager.sharedModules = [
               niri-nix.homeModules.default
               noctalia.homeModules.default
+              spicetify-nix.homeManagerModules.default
             ];
           }
         ];

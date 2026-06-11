@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
@@ -8,6 +8,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.supportedFilesystems = [ "nfs" ];
+  boot.kernelModules = [ "uinput" ];
 
   networking.hostName = "elysium";
   networking.networkmanager.enable = true;
@@ -52,6 +53,7 @@
       package = pkgs.bluez;
     };
     opentabletdriver.enable = true;
+    uinput.enable = true;
   };
 
   services = {
@@ -75,6 +77,7 @@
       settings = {
         default_session = {
           command = "niri-session";
+          # command = "start-hyprland ; noctalia-shell";
           user = "lizzy";
         };
       };
@@ -115,9 +118,10 @@
     git
     gpu-screen-recorder-gtk
     krita
+    pkgs.logmein-hamachi
     mako
     neovim
-    pkgs.firefoxpwa
+    # pkgs.firefoxpwa
     steam-run
     thunar-volman
     thunar-archive-plugin
@@ -131,6 +135,11 @@
 
   programs = {
     niri.enable = true;
+    # hyprland = {
+    #   enable = true;
+    #   package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+    #   portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+    # };
     fish.enable = true;
     thunar.enable = true;
     xfconf.enable = true;
@@ -138,7 +147,7 @@
     firefox = {
       enable = true;
       package = pkgs.firefox;
-      nativeMessagingHosts.packages = [ pkgs.firefoxpwa ];
+      # nativeMessagingHosts.packages = [ pkgs.firefoxpwa ];
     };
     steam = {
       enable = true;

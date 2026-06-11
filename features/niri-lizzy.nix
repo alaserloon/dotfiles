@@ -22,7 +22,7 @@
         };
         focus-follows-mouse._args = [ ];
         tablet = {
-          map-to-output._args = [ "HDMI-A-1" ];
+          map-to-output._args = [ "HDMI-A-2" ];
         };
       };
 
@@ -37,15 +37,15 @@
           scale = 1.0;
           focus-at-startup._args = [ ];
         }
-        {
-          _args = [ "HDMI-A-1" ];
-          mode = "1920x1080@60.042";
-          position._props = {
-            x = 2560;
-            y = 180;
-          };
-          scale = 0.9999999999999997;
-        }
+        # {
+        #   _args = [ "HDMI-A-2" ];
+        #   mode = "1920x1080@60.042";
+        #   position._props = {
+        #     x = 2560;
+        #     y = 0;
+        #   };
+        #   scale = 1.25;
+        # }
       ];
 
 
@@ -54,6 +54,7 @@
 
       layout = {
         gaps = 10;
+        center-focused-column = "never";
         always-center-single-column._args = [ ];
         struts = {
           left = 0;
@@ -69,7 +70,11 @@
             { proportion = 1.0; }
           ];
         };
-        default-column-width = { };
+        default-column-width = {
+          _children = [
+            { proportion = 0.5; }
+          ];
+        };
         focus-ring = {
           on._args = [ ];
           width = 2;
@@ -112,14 +117,6 @@
               y = 10;
               relative-to = "bottom-right";
             };
-          };
-        }
-        {
-          match = {
-            _props.app-id = "librewolf";
-          };
-          default-column-width = {
-            proportion = 0.75;
           };
         }
       ];
@@ -285,7 +282,13 @@
           "move-window-to-workspace" = 3;
         };
         "Mod+shift+4" = {
-          "move-window-to-workspace" = [ "4" ];
+          "move-window-to-workspace" = 4;
+        };
+        "Mod+R" = {
+          "switch-preset-column-width" = [ ];
+        };
+        "Mod+Shift+R" = {
+          "switch-preset-column-width-back" = [ ];
         };
       };
     };
