@@ -54,7 +54,7 @@ in
     kitty
     krita
     lazygit
-    librewolf
+    # librewolf
     mako
     nautilus
     pkgs.atuin
@@ -99,6 +99,8 @@ in
     ${pkgs.flatpak}/bin/flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     ${pkgs.flatpak}/bin/flatpak install --user -y flathub fr.handbrake.ghb || true
     ${pkgs.flatpak}/bin/flatpak install --user -y flathub org.vinegarhq.Sober || true
+    ${pkgs.flatpak}/bin/flatpak install --user -y flathub net.clonehero.CloneHero || true
+    ${pkgs.flatpak}/bin/flatpak install --user -y flathub com.stremio.Stremio || true
   '';
 
   xdg.portal = {

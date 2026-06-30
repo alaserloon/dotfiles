@@ -137,7 +137,7 @@
           _args = [ "noctalia-shell" ];
         }
         {
-          _args = [ "librewolf" ];
+          _args = [ "firefox" ];
         }
       ];
 
