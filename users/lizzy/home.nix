@@ -23,6 +23,7 @@ in
     name = "Bibata-Modern-Ice";
     size = 22;
     package = pkgs.bibata-cursors;
+    enable = true;
     x11.enable = true;
     gtk.enable = true;
   };
@@ -59,6 +60,7 @@ in
     nautilus
     pkgs.atuin
     pkgs.direnv
+    pkgs.lutris
     pkgs.qbittorrent
     pkgs.vlc
     prismlauncher
@@ -101,6 +103,8 @@ in
     ${pkgs.flatpak}/bin/flatpak install --user -y flathub org.vinegarhq.Sober || true
     ${pkgs.flatpak}/bin/flatpak install --user -y flathub net.clonehero.CloneHero || true
     ${pkgs.flatpak}/bin/flatpak install --user -y flathub com.stremio.Stremio || true
+    ${pkgs.flatpak}/bin/flatpak install --user -y com.heroicgameslauncher.hgl || true
+    ${pkgs.flatpak}/bin/flatpak install --user -y flathub com.usebottles.bottles || true
   '';
 
   xdg.portal = {
@@ -138,3 +142,4 @@ in
   home.stateVersion = "25.11";
 
 }
+
