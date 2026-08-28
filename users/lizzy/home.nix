@@ -7,7 +7,7 @@ in
 {
   imports = [
     ../../features/niri.nix
-    ../../features/noctalia.nix
+    # ../../features/noctalia.nix
     ../../features/thunar.nix
     ../../programs/kitty.nix
     ../../programs/bash.nix

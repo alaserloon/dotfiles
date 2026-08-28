@@ -14,10 +14,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # noctalia = {
+    #   url = "github:noctalia-dev/noctalia-shell";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
@@ -31,7 +31,7 @@
     , nixpkgs
     , home-manager
     , niri-nix
-    , noctalia
+      # , noctalia
     , spicetify-nix
     }:
     {
@@ -46,7 +46,7 @@
             home-manager.users.lizzy = import ./users/lizzy/home.nix;
             home-manager.sharedModules = [
               niri-nix.homeModules.default
-              noctalia.homeModules.default
+              # noctalia.homeModules.default
               spicetify-nix.homeManagerModules.default
             ];
           }
