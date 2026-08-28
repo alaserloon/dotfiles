@@ -6,7 +6,7 @@ in
 
 {
   imports = [
-    ../../features/niri-lizzy.nix
+    ../../features/niri.nix
     ../../features/noctalia.nix
     ../../features/thunar.nix
     ../../programs/kitty.nix
@@ -55,7 +55,6 @@ in
     kitty
     krita
     lazygit
-    # librewolf
     mako
     nautilus
     pkgs.atuin
