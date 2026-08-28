@@ -24,10 +24,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-proton-cachyos = {
-      url = "github:kimjongbing/nix-proton-cachyos";
-    };
-
   };
 
   outputs =
@@ -37,7 +33,6 @@
     , niri-nix
     , noctalia
     , spicetify-nix
-    , nix-proton-cachyos
     }:
     {
       nixosConfigurations.elysium = nixpkgs.lib.nixosSystem {
