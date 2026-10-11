@@ -1,183 +1,29 @@
-{ config, pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
-    ./hardware-configuration.nix
+    ./boot.nix
+    ./desktop.nix
+    ./filesystems.nix
+    ./packages.nix
+    ./services.nix
+    ./settings.nix
+    ../../programs/steam.nix
+    ../../programs/sunshine.nix
+    ../../programs/thunar/nixos.nix
   ];
-
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.supportedFilesystems = [ "nfs" ];
-  boot.kernelModules = [ "uinput" ];
 
   networking.hostName = "elysium";
   networking.networkmanager.enable = true;
-
-  time.timeZone = "America/Chicago";
-
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
-
-  hardware = {
-    enableAllFirmware = true;
-    graphics.enable = true;
-    graphics.extraPackages = with pkgs; [
-      vulkan-loader
-      vulkan-validation-layers
-      vulkan-tools
-    ];
-    nvidia = {
-      modesetting.enable = true;
-      powerManagement.enable = false;
-      powerManagement.finegrained = false;
-      open = false;
-      nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.latest;
-    };
-    xone.enable = true;
-    steam-hardware.enable = true;
-    bluetooth = {
-      enable = true;
-      powerOnBoot = true;
-      package = pkgs.bluez;
-    };
-    opentabletdriver.enable = true;
-    uinput.enable = true;
-  };
-
-  services = {
-    xserver = {
-      enable = true;
-      videoDrivers = [ "nvidia" ];
-      xkb = {
-        layout = "us";
-        variant = "";
-      };
-    };
-    pulseaudio.enable = false;
-    pipewire = {
-      enable = true;
-      alsa.enable = true;
-      pulse.enable = true;
-      wireplumber.enable = true;
-    };
-    greetd = {
-      enable = true;
-      settings = {
-        default_session = {
-          command = "niri-session";
-          user = "lizzy";
-        };
-      };
-    };
-    power-profiles-daemon.enable = true;
-    upower.enable = true;
-    flatpak.enable = true;
-    gvfs.enable = true; # Mount, trash, and other functionalities
-    tumbler.enable = true; # Thumbnail support for images
-    sunshine = {
-      enable = true;
-      autoStart = false; # Will need to start with `sunshine`
-      capSysAdmin = true; # Needed on Wayland
-      openFirewall = true;
-    };
-  };
-
-  security.rtkit.enable = true;
+  networking.firewall.allowedTCPPorts = [ 4455 ]; #obs-websocket
 
   users.users.lizzy = {
     isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" "bluetooth" ];
+    extraGroups = [ "networkmanager" "wheel" "bluetooth" "docker" ];
     shell = pkgs.bash;
   };
 
-  fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
-
-  nixpkgs.config.allowUnfree = true;
-
-  environment.systemPackages = with pkgs; [
-    alacritty
-    bibata-cursors
-    bluez
-    cudatoolkit
-    curl
-    fuzzel
-    equibop
-    git
-    gpu-screen-recorder-gtk
-    krita
-    pkgs.logmein-hamachi
-    pkgs.noctalia
-    mako
-    neovim
-    steam-run
-    thunar-volman
-    thunar-archive-plugin
-    tree
-    vim
-    vulkan-tools
-    wget
-    wl-clipboard
-    xwayland-satellite
-  ];
-
-  programs = {
-    niri.enable = true;
-    fish.enable = true;
-    thunar.enable = true;
-    xfconf.enable = true;
-    gpu-screen-recorder.enable = true;
-    firefox = {
-      enable = true;
-      package = pkgs.firefox;
-    };
-    steam = {
-      enable = true;
-      remotePlay.openFirewall = true;
-      dedicatedServer.openFirewall = true;
-      localNetworkGameTransfers.openFirewall = true;
-      extraCompatPackages = with pkgs; [
-        proton-ge-bin
-      ];
-    };
-  };
-
-  environment.variables = {
-    DISPLAY = ":0";
-    XDG_SESSION_TYPE = "wayland";
-    XDG_CURRENT_DESKTOP = "niri";
-    QT_QPA_PLATFORM = "wayland";
-    QT_QPA_PLATFORMTHEME = "qt5ct";
-    GTK_THEME = "Adwaita-dark";
-    XCURSOR_THEME = "Bibata-Modern-Ice";
-    XCURSOR_SIZE = "22";
-  };
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  # Cachix
-  nix.settings.extra-substituters = [ "https://noctalia.cachix.org" ];
-  nix.settings.extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
-  nix.settings.substituters = [
-    "https://cache.nixos-cuda.org"
-    "https://nix-community.cachix.org"
-    "https://cache.nixos.org/"
-  ];
-  nix.settings.trusted-public-keys = [
-    "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-    "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-  ];
+  virtualisation.docker.enable = true;
 
   system.stateVersion = "25.11";
 }

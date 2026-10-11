@@ -14,10 +14,36 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # noctalia = {
-    #   url = "github:noctalia-dev/noctalia-shell";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    umbriel = {
+      url = "github:noctalia-dev/umbriel";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    millennium = {
+      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    };
+
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
+
+    sonora = {
+      url = "github:sonorahq/sonora";
+    };
 
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
@@ -31,22 +57,27 @@
     , nixpkgs
     , home-manager
     , niri-nix
-      # , noctalia
+    , noctalia
+    , noctalia-greeter
+    , umbriel
+    , millennium
+    , zen-browser
+    , sonora
     , spicetify-nix
     }:
     {
-      nixosConfigurations.elysium = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.styx = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
-          ./hosts/elysium/configuration.nix
+          ./hosts/styx/configuration.nix
           home-manager.nixosModules.home-manager
+          noctalia.nixosModules.default
           {
-            home-manager.backupFileExtension = "bak";
+            home-manager.backupFileExtension = "hm-bak";
             home-manager.extraSpecialArgs = { inherit inputs; };
-            home-manager.users.lizzy = import ./users/lizzy/home.nix;
+            home-manager.users.lizzy = import ./users/lizzy/default.nix;
             home-manager.sharedModules = [
               niri-nix.homeModules.default
-              # noctalia.homeModules.default
               spicetify-nix.homeManagerModules.default
             ];
           }
