@@ -7,7 +7,7 @@
     ./flatpak.nix
     ./xdg.nix
     ./session.nix
-    ../../desktop/niri/niri.nix
+    ../../desktop/niri
     ../../desktop/umbriel
     ../../shell/kitty.nix
     ../../shell/bash.nix

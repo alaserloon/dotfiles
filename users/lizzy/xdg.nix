@@ -22,15 +22,15 @@
   xdg.mimeApps = {
     enable = true;
     associations.added = {
-      "application/pdf" = [ "zen-beta-desktop" ];
+      "application/pdf" = [ "firefox.desktop" ];
     };
     defaultApplications = {
-      "application/pdf" = [ "zen-beta.desktop" ];
-      "text/html" = [ "zen-beta.desktop" ];
-      "x-scheme-handler/http" = [ "zen-beta.desktop" ];
-      "x-scheme-handler/https" = [ "zen-beta.desktop" ];
-      "x-scheme-handler/about" = [ "zen-beta.desktop" ];
-      "x-scheme-handler/unknown" = [ "zen-beta.desktop" ];
+      "application/pdf" = [ "firefox.desktop" ];
+      "text/html" = [ "firefox.desktop" ];
+      "x-scheme-handler/http" = [ "firefox.desktop" ];
+      "x-scheme-handler/https" = [ "firefox.desktop" ];
+      "x-scheme-handler/about" = [ "firefox.desktop" ];
+      "x-scheme-handler/unknown" = [ "firefox.desktop" ];
       "image/png" = [ "imv-dir.desktop" ];
       "image/jpeg" = [ "imv-dir.desktop" ];
       "image/*" = [ "imv-dir.desktop" ];

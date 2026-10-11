@@ -66,10 +66,10 @@
     , spicetify-nix
     }:
     {
-      nixosConfigurations.styx = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.elysium = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
-          ./hosts/styx/configuration.nix
+          ./hosts/elysium/configuration.nix
           home-manager.nixosModules.home-manager
           noctalia.nixosModules.default
           {
