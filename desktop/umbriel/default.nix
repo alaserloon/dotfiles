@@ -20,7 +20,7 @@
     "umbriel/animations.toml" = { source = ./animations.toml; force = true; };
     "umbriel/shaders/beam/effect.toml" = { source = ./shaders/beam/effect.toml; force = true; };
     "umbriel/shaders/beam/beam.glsl" = { source = ./shaders/beam/beam.glsl; force = true; };
-    "umbriel/shaders/heartbeat/effect.toml" = { source = ./shaders/beam/effect.toml; force = true; };
+    "umbriel/shaders/heartbeat/effect.toml" = { source = ./shaders/heartbeat/effect.toml; force = true; };
     "umbriel/shaders/heartbeat/heartbeat.glsl" = { source = ./shaders/heartbeat/heartbeat.glsl; force = true; };
   };
 }
