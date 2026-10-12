@@ -8,6 +8,7 @@ numlock_toggle = true
 [input.mouse]
 natural_scroll = false
 sensitivity = 0.25
+accel_profile = "flat"
 scroll_wheel_step = 60
 
 [input.cursor]
@@ -20,4 +21,4 @@ hide_timeout_ms = 0
 
 [input.focus]
 follows_mouse = true
-follows_mouse_max_scroll = 1
+follows_mouse_max_scroll = 0.8

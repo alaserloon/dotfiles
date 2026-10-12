@@ -58,10 +58,10 @@ if status is-interactive
     alias wtfcl="tv; cl; anime; cl; cd ~"
 
     # nix shortcuts
-    alias install='cd ~/elysium; sudo nixos-rebuild switch --flake #elysium'
-    alias rebuild='cd ~/elysium; sudo nixos-rebuild switch --flake #elysium'
-    alias update='cd ~/elysium; nix flake update'
-    alias flake='cd ~/elysium; nix flake update'
+    alias install='cd ~/styx; sudo nixos-rebuild switch --flake #elysium'
+    alias rebuild='cd ~/styx; sudo nixos-rebuild switch --flake #elysium'
+    alias update='cd ~/styx; nix flake update'
+    alias flake='cd ~/styx; nix flake update'
     alias clean='sudo nix profile wipe-history --profile /nix/var/nix/profiles/system  --older-than 7d'
     alias gc='sudo nix-collect-garbage --delete-old'
 
