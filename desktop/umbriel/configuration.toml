@@ -8,9 +8,9 @@ files = [
 "appearance.toml",    
 "animations.toml",
 "shaders/beam/effect.toml",
-"shaders/heartbeat/effect.toml"
- "umbriel/shaders/blood-in/effect.toml"
- "umbriel/shaders/blood-out/effect.toml"
+"shaders/heartbeat/effect.toml",
+"shaders/blood-in/effect.toml",
+"shaders/blood-out/effect.toml"
 ]
 
 [include.optional]

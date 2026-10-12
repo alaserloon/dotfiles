@@ -22,9 +22,9 @@
     "umbriel/shaders/beam/beam.glsl" = { source = ./shaders/beam/beam.glsl; force = true; };
     "umbriel/shaders/heartbeat/effect.toml" = { source = ./shaders/heartbeat/effect.toml; force = true; };
     "umbriel/shaders/heartbeat/heartbeat.glsl" = { source = ./shaders/heartbeat/heartbeat.glsl; force = true; };
-    "umbriel/shaders/blood-in/shader.glsl" = { source = ./shaders/blood-in/shader.glsl; force = true; };
+    "umbriel/shaders/blood-in/blood-in.glsl" = { source = ./shaders/blood-in/blood-in.glsl; force = true; };
     "umbriel/shaders/blood-in/effect.toml" = { source = ./shaders/blood-in/effect.toml; force = true; };
-    "umbriel/shaders/blood-out/shader.glsl" = { source = ./shaders/blood-out/shader.glsl; force = true; };
+    "umbriel/shaders/blood-out/blood-out.glsl" = { source = ./shaders/blood-out/blood-out.glsl; force = true; };
     "umbriel/shaders/blood-out/effect.toml" = { source = ./shaders/blood-out/effect.toml; force = true; };
 
   };

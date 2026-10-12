@@ -70,6 +70,7 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/elysium/configuration.nix
+          umbriel.nixosModules.default
           home-manager.nixosModules.home-manager
           noctalia.nixosModules.default
           {
