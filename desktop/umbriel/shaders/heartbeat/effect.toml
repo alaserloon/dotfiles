@@ -1,4 +1,4 @@
 [effects.preset.heartbeat]
 kind = "border"
 shader = "heartbeat.glsl"
-padding = 30
+padding = 40
