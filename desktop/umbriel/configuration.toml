@@ -10,7 +10,8 @@ files = [
 "shaders/beam/effect.toml",
 "shaders/heartbeat/effect.toml",
 "shaders/blood-in/effect.toml",
-"shaders/blood-out/effect.toml"
+"shaders/blood-out/effect.toml",
+"shaders/vampire-wake/effect.toml"
 ]
 
 [include.optional]

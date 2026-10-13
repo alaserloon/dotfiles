@@ -26,6 +26,7 @@
     "umbriel/shaders/blood-in/effect.toml" = { source = ./shaders/blood-in/effect.toml; force = true; };
     "umbriel/shaders/blood-out/blood-out.glsl" = { source = ./shaders/blood-out/blood-out.glsl; force = true; };
     "umbriel/shaders/blood-out/effect.toml" = { source = ./shaders/blood-out/effect.toml; force = true; };
-
+    "umbriel/shaders/vampire-wake/effect.toml" = { source = ./shaders/vampire-wake/effect.toml; force = true; };
+    "umbriel/shaders/vampire-wake/shader.glsl" = { source = ./shaders/vampire-wake/shader.glsl; force = true; };
   };
 }
