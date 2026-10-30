@@ -12,6 +12,27 @@
       enable = true;
       package = pkgs.firefox;
     };
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        stdenv.cc.cc.lib
+        zlib
+        openssl
+        icu
+        fontconfig
+        freetype
+        libGL
+        libxkbcommon
+        wayland
+        libX11
+        libXcursor
+        libXrandr
+        libXi
+        libICE
+        libSM
+        libXext
+      ];
+    };
   };
 
   environment.variables = {
