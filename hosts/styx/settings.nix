@@ -19,6 +19,10 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  nixpkgs.config.permittedInsecurePackages = [
+    "radicle-node-1.10.3"
+  ];
+
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
 

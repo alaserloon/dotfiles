@@ -24,6 +24,7 @@
     pkgs.appimage-run
     # pkgs.gearlever
     pulseaudio
+    radicle-node
     satty
     slurp
     tmux

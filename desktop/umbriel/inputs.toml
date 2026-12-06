@@ -8,7 +8,6 @@ numlock_toggle = true
 [input.mouse]
 natural_scroll = false
 sensitivity = 0.0
-scroll_wheel_step = 60
 
 [input.cursor]
 theme = "Bibata-Modern-Ice"
