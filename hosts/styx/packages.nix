@@ -8,6 +8,7 @@
     alacritty
     bibata-cursors
     bluez
+    cabextract
     curl
     ffmpeg
     fuzzel
@@ -22,8 +23,10 @@
     neovim
     pkgs._7zip-zstd
     pkgs.appimage-run
-    # pkgs.gearlever
+    pkgs.crush
+    pkgs.umu-launcher
     pulseaudio
+    python3
     radicle-node
     satty
     slurp
@@ -31,6 +34,7 @@
     tree
     vim
     wget
+    winetricks
     wl-clipboard
     xwayland-satellite
   ];
