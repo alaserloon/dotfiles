@@ -66,6 +66,12 @@ match.title = "Open Files|Open Source|Destination Directory"
 default_floating = true
 default_floating_size_px = { width = 1200, height = 900 }
 
+# Luciole
+[[window_rule]]
+match.app_id = "^dev.noctalia.luciole-chooser"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 924 }
+
 # kitty
  [[window_rule]]
 match.app_id = "^kitty$"

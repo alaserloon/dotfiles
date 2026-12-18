@@ -10,5 +10,4 @@
     ${pkgs.flatpak}/bin/flatpak install --user -y flathub io.github.Faugus.faugus-launcher || true
     ${pkgs.flatpak}/bin/flatpak install --user -y flathub com.streamlabs.StreamlabsDesktop || true
   '';
-  # ${pkgs.flatpak}/bin/flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 }

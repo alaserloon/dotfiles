@@ -17,7 +17,11 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true; # CUDA is unfree; skip if already set
+    cudaCapabilities = [ "8.9" ]; # RTX 4090 (Ada)
+    cudaForwardCompat = false; # skip embedding PTX for newer GPUs; only if your nixpkgs has this option
+  };
 
   nixpkgs.config.permittedInsecurePackages = [
     "radicle-node-1.10.3"

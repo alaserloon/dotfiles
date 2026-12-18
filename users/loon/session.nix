@@ -28,25 +28,9 @@
     PROTON_USE_WOW64 = 1;
     WINEPIPEWIRE_RT = 1;
 
-    #dxvk config
-    # DXVK_FRAME_PACE = "low-latency-vrr-165";
-    # PROTON_DXVK_LOWLATENCY = 1;
-
     # hdr
     DXVK_HDR = 1;
     PROTON_ENABLE_HDR = 1;
     ENABLE_HDR_WSI = 1;
-
-    #vkd3d config
-    # PROTON_VKD3D_LOWLATENCY = 1;
-    # VKD3D_CONFIG = "descriptor_heap";
-
-    # mesa config
-    # MESA_SHADER_CACHE_MAX_SIZE = "12G";
-    # RADV_EXPERIMENTAL = "heap";
-
-    #logs 
-    # PROTON_LOG=""+waylanddrv";
-    # WAYLAND_DEBUG=1;
   };
 }

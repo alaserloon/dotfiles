@@ -15,7 +15,7 @@
   };
 
   environment.variables = {
-    ELECTRON_OZONE_PLATFORM_HINT = "auto";
+    ELECTRON_OZONE_PLATFORM_HINT = "x11";
     SDL_VIDEODRIVER = "wayland";
     XDG_CURRENT_DESKTOP = "Umbriel";
     XDG_SESSION_TYPE = "wayland";

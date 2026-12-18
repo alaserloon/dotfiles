@@ -1,5 +1,8 @@
 { inputs, pkgs, ... }:
 
+let
+  python3-tk = pkgs.python3.withPackages (ps: [ ps.tkinter ]);
+in
 {
 
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
@@ -26,7 +29,7 @@
     pkgs.crush
     pkgs.umu-launcher
     pulseaudio
-    python3
+    python3-tk  # Replaces python3 with tkinter support
     radicle-node
     satty
     slurp

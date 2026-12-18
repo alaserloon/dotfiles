@@ -12,7 +12,7 @@ sensitivity = 0.0
 [input.cursor]
 theme = "Bibata-Modern-Ice"
 size = 22
-hardware_cursor = false
+hardware_cursor = true
 follows_focus = true
 hide_when_typing = false
 hide_timeout_ms = 0

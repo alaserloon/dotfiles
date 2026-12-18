@@ -8,6 +8,7 @@
     btop
     eza
     fastfetch
+    fluxer-bin
     fd
     fish
     fuzzel

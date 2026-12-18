@@ -33,10 +33,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-    };
-
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs = {
@@ -65,7 +61,6 @@
     , noctalia-greeter
     , umbriel
     , luciole
-    , millennium
     , zen-browser
     , sonora
     , spicetify-nix

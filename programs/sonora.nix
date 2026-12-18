@@ -7,7 +7,7 @@
   programs.sonora = {
     enable = true;
     settings = {
-      provider = "spotify";
+      general.provider = "spotify";
       appearance.theme = "noctalia";
     };
   };

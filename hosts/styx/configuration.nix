@@ -12,6 +12,7 @@
     ../../programs/steam.nix
     ../../programs/sunshine.nix
     ../../programs/thunar/nixos.nix
+    ../../programs/llama-cpp.nix
     ./zfs.nix
   ];
 
