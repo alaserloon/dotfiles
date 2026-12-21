@@ -1,0 +1,13 @@
+services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    ports:
+      - 13378:80
+    volumes:
+      - /fshore/audiobooks:/audiobooks
+      - /fshore/books:/books
+      - /home/loon/Docker/audiobookshelf/config:/config
+      - /home/loon/Docker/audiobookshelf/metadata:/metadata
+    environment:
+      - TZ=America/Chicago
+    restart: unless-stopped

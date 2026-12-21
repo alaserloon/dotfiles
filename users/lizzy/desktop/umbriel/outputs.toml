@@ -1,0 +1,14 @@
+[output.DP-2]
+mode = "2560x1440@165"
+position = [0, 0]
+scale = 1
+workspaces = "dynamic"
+min_workspaces = 3
+
+[output.HDMI-A-2]
+mode = "1920x1080@60.042"
+position = [2560, 0]
+scale = 1
+
+[output.stream]
+mode = "1920x1080@60"

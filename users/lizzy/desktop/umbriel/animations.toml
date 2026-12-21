@@ -1,0 +1,26 @@
+[animation]
+enabled = true
+
+# [animation.windows_in]
+# effect = "beam"
+# duration_ms = 750
+# curve = "linear"
+
+[animation.windows_in]
+effect = "blood-drip-in"
+duration_ms = 700
+curve = "linear"
+
+# [animation.windows_out]
+# effect = "beam"
+# duration_ms = 750
+# curve = "linear"
+
+[animation.windows_out]
+effect = "blood-drain-out"
+duration_ms = 700
+curve = "linear"
+
+[effects]
+border = "heartbeat"
+cursor = "vampire-wake"

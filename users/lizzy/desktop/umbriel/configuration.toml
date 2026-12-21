@@ -1,0 +1,27 @@
+[include]
+files = [
+"outputs.toml",
+"inputs.toml",
+"keybinds.toml",
+"layout.toml",
+"window-rules.toml",
+"appearance.toml",    
+"animations.toml",
+"shaders/beam/effect.toml",
+"shaders/heartbeat/effect.toml",
+"shaders/blood-in/effect.toml",
+"shaders/blood-out/effect.toml",
+"shaders/vampire-wake/effect.toml"
+]
+
+[include.optional]
+files = [ "~/.config/umbriel/noctalia.toml" ]
+
+
+[general]
+autostart = [ "noctalia", "firefox" ]
+mod_key = "Super"
+xwayland = true
+show_cheatsheet = false
+focus_on_activate = true
+honor_restored_maximize = false

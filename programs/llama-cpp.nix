@@ -14,7 +14,7 @@ let
   mmprojFile = "mmproj-Qwen4-35B-A3B-Uncensored-BF16.gguf";
 
   # Context length. KV cache is q8_0; drop to 32768 first if VRAM runs short.
-  ctx = 32768;
+  ctx = 131072;
 
   # MoE offload: expert weights of the first N layers stay in system RAM,
   # everything else runs on the GPU. Starting guess for a 24 GiB RTX 4090
@@ -22,28 +22,38 @@ let
   # `journalctl -u llama-swap` on a cold load:
   #   cudaMalloc OOM          -> raise by 2
   #   loads with >2 GiB spare -> lower by 2 (0 = everything on the GPU)
-  nCpuMoe = 4;
+  nCpuMoe = 0;
 
   # Set to true after downloading the mmproj file into modelDir.
   vision = false;
 
   serverArgs = [
-    "-c" (toString ctx)
-    "-ngl" "99"
-    "--n-cpu-moe" (toString nCpuMoe)
-    "--cache-type-k" "q8_0"
-    "--cache-type-v" "q8_0"
-    "-fa" "on"
+    "-c"
+    (toString ctx)
+    "-ngl"
+    "99"
+    "--n-cpu-moe"
+    (toString nCpuMoe)
+    "--cache-type-k"
+    "q8_0"
+    "--cache-type-v"
+    "q8_0"
+    "-fa"
+    "on"
     "--no-webui"
     # use the chat template embedded in the GGUF (needed for tool calls)
     "--jinja"
     # reuse KV blocks across repeated multi-turn prefixes
-    "--cache-reuse" "256"
+    "--cache-reuse"
+    "256"
     # Ryzen 7 9800X3D: 8 physical cores for decode, 16 threads for prefill
-    "-t" "8"
-    "--threads-batch" "16"
+    "-t"
+    "8"
+    "--threads-batch"
+    "16"
   ] ++ lib.optionals vision [
-    "--mmproj" "${modelDir}/${mmprojFile}"
+    "--mmproj"
+    "${modelDir}/${mmprojFile}"
   ];
 in
 {
@@ -63,8 +73,10 @@ in
         # "\${PORT}" is a llama-swap runtime macro; escaped so Nix leaves it literal.
         cmd = lib.concatStringsSep " " ([
           llamaServer
-          "--model" "${modelDir}/${modelFile}"
-          "--port" "\${PORT}"
+          "--model"
+          "${modelDir}/${modelFile}"
+          "--port"
+          "\${PORT}"
         ] ++ serverArgs);
 
         # Unload after an hour idle.

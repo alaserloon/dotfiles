@@ -7,14 +7,14 @@
     ./flatpak.nix
     ./xdg.nix
     ./session.nix
-    ../../desktop/niri
-    ../../desktop/umbriel
-    ../../shell/kitty.nix
-    ../../shell/bash.nix
-    ../../shell/fish
-    ../../shell/helix
-    ../../shell/zellij
-    ../../programs/noctalia
+    ./desktop/niri
+    ./desktop/umbriel
+    ./shell/kitty.nix
+    ./shell/bash.nix
+    ./shell/fish
+    ./shell/helix
+    ./shell/zellij
+    ./programs/noctalia
     ../../programs/luciole/luciole.nix
     ../../programs/thunar/home.nix
     ../../programs/obs.nix

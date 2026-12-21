@@ -1,0 +1,32 @@
+volumes:
+  nextcloud:
+  db:
+
+services:
+  db:
+    image: mariadb:10.6
+    restart: always
+    command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
+    volumes:
+      - /fshore/appdata/nextcloud/db:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=contra2115
+      - MYSQL_PASSWORD=contra2115
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+
+  app:
+    image: nextcloud:35
+    restart: always
+    ports:
+      - 8080:80
+    links:
+      - db
+    volumes:
+      - /fshore/appdata/nextcloud/html:/var/www/html
+    environment:
+      - MYSQL_PASSWORD=contra2115
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - MYSQL_HOST=db
+      - NEXTCLOUD_TRUSTED_DOMAINS=osman.wtf 216.82.39.32

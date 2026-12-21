@@ -7,7 +7,7 @@ if status is-interactive
     zoxide init fish | source
     direnv hook fish | source
     atuin init fish | source
-    starship preset catppuccin-powerline -o ~/.config/starship.toml --force
+    starship preset catppuccin-powerline -o ~/.config/starship.toml
 
     # config PATH
     # homebrew apps should take precedence
@@ -54,12 +54,12 @@ if status is-interactive
     alias media="cd /fshore"
     alias movies="cd /fshore/movies/"
     alias tv="cd /fshore/tv-series/"
-    alias wtf="ssh -t troy@osman.wtf; cd /fshore; bash --login"
+    alias wtf="ssh -t troy@192.168.50.39; cd /fshore; bash --login"
     alias wtfcl="tv; cl; anime; cl; cd ~"
 
     # nix shortcuts
-    alias upgrade='cd ~/styx; sudo nixos-rebuild switch --flake .#styx'
-    alias rebuild='cd ~/styx; sudo nixos-rebuild switch --flake .#styx'
+    alias install='cd ~/styx; sudo nixos-rebuild switch --flake #elysium'
+    alias rebuild='cd ~/styx; sudo nixos-rebuild switch --flake #elysium'
     alias update='cd ~/styx; nix flake update'
     alias flake='cd ~/styx; nix flake update'
     alias clean='sudo nix profile wipe-history --profile /nix/var/nix/profiles/system  --older-than 7d'

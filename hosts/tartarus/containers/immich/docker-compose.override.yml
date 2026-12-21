@@ -1,0 +1,4 @@
+services:
+  immich-machine-learning:
+    mem_limit: 3g
+    memswap_limit: 3g

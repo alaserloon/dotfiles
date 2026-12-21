@@ -1,0 +1,1 @@
+find . -name "*\)r.mp4" -exec bash -c 'filename=`echo $1|sed s/r\.mp4/\.mp4/`;echo "Moving $1 to ${filename}";mv "$1" "${filename}" ' -- {} \;

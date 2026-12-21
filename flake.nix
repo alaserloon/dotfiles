@@ -21,7 +21,6 @@
 
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     umbriel = {
@@ -82,6 +81,58 @@
               spicetify-nix.homeManagerModules.default
               luciole.homeModules.default
             ];
+          }
+        ];
+      };
+
+      nixosConfigurations.elysium = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/elysium/configuration.nix
+          umbriel.nixosModules.default
+          home-manager.nixosModules.home-manager
+          noctalia.nixosModules.default
+          {
+            home-manager.backupFileExtension = "hm-bak";
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.users.lizzy = import ./users/lizzy/default.nix;
+            home-manager.sharedModules = [
+              niri-nix.homeModules.default
+              spicetify-nix.homeManagerModules.default
+              luciole.homeModules.default
+            ];
+          }
+        ];
+      };
+
+      nixosConfigurations.erebus = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/erebus/configuration.nix
+          umbriel.nixosModules.default
+          home-manager.nixosModules.home-manager
+          noctalia-greeter.nixosModules.default
+          {
+            home-manager.backupFileExtension = "hm-bak";
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.users.ellie = import ./users/ellie/home.nix;
+            home-manager.sharedModules = [
+              niri-nix.homeModules.default
+              spicetify-nix.homeManagerModules.default
+              luciole.homeModules.default
+            ];
+          }
+        ];
+      };
+
+      nixosConfigurations.tartarus = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/tartarus/configuration.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.backupFileExtension = "hm-bak";
+            home-manager.users.loon = import ./users/tartarus/default.nix;
           }
         ];
       };

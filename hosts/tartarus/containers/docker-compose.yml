@@ -1,0 +1,61 @@
+name: tartarus
+
+services:
+  jellyfin:
+    image: docker.io/jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    environment:
+      - TZ=America/Chicago
+      - JWT_PINNING_MODE=upstream
+    volumes:
+      - /fshore/appdata/jellyfin/config:/config
+      - /fshore/appdata/jellyfin/metadata:/metadata
+      - /fshore/anime:/data/anime
+      - /fshore/anime-movies:/data/anime-movies
+      - /fshore/audiobooks:/data/audiobooks
+      - /fshore/books:/data/books
+      - /fshore/comics:/data/comics
+      - /fshore/movies:/data/movies
+      - /fshore/posters:/data/posters
+      - /fshore/tv-series:/data/tv-series
+
+  immich:
+    image: docker.io/immich-app/immich-server:latest
+    container_name: immich_server
+    restart: unless-stopped
+    ports:
+      - "2283:2283"
+    environment:
+      - TZ=America/Chicago
+    volumes:
+      - /fshore/immich/uploads:/usr/src/app/upload
+      - /etc/localtime:/etc/localtime:ro
+    depends_on:
+      - immich-redis
+
+  immich-redis:
+    image: docker.io/redis/redis-stack-server:latest
+    container_name: immich_redis
+    restart: unless-stopped
+
+  immich-machine-learning:
+    image: docker.io/immich-app/immich-machine-learning:latest
+    container_name: immich_machine_learning
+    restart: unless-stopped
+    volumes:
+      - /fshore/immich/model-cache:/cache
+
+  nextcloud:
+    image: docker.io/nextcloud:latest
+    container_name: nextcloud
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      - TZ=America/Chicago
+      - NEXTCLOUD_TRUSTED_HOSTS=osman.wtf
+    volumes:
+      - /fshore/appdata/nextcloud:/var/www/html

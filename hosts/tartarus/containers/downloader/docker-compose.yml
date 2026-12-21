@@ -1,0 +1,42 @@
+services:
+  glueton:
+    image: qmcgaw/gluetun
+    network_mode: bridge
+    container_name: glueton
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      - 6881:6881
+      - 6881:6881/udp
+      - 8088:8088
+      - 40000:40000
+      - 40000:40000/udp
+    volumes:
+      - /home/loon/Docker/downloader/gluetun:/gluetun
+    environment:
+      - VPN_SERVICE_PROVIDER=ivpn
+      - VPN_TYPE=wireguard
+      - WIREGUARD_PRIVATE_KEY=2IJxFumFAIeG9LDIcKR79jA2FxUHsnLVN3vx3gboEmA=
+      - WIREGUARD_ADDRESSES=172.29.113.88/32
+      - SERVER_HOSTNAMES=us-il4.wg.ivpn.net
+      - TZ=America/Chicago
+      - SERVER_CITIES=Chicago
+
+  qbittorrent:
+    image: linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    restart: unless-stopped
+    network_mode: service:glueton
+    environment:
+      - WEBUI_PORT=8088
+      - PUID=1026
+      - PGID=101
+    volumes:
+      - /home/loon/Docker/downloader/qbittorrent/config:/config
+      - /fshore/downloads:/media-pool/downloads
+    depends_on:
+      glueton:
+        condition: service_healthy
