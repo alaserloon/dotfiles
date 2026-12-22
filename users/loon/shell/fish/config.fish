@@ -21,7 +21,7 @@ if status is-interactive
     # for go config
     export PATH="$HOME/go/bin:$PATH"
     # home server
-    export PATH="$HOME/bin:$PATH"
+    export PATH="$HOME/.bin:$PATH"
 
     # set alias for reloading this config
     alias rlf='source ~/.config/fish/config.fish'
@@ -51,7 +51,7 @@ if status is-interactive
     alias anime="cd /fshore/anime/"
     alias audiobooks="cd /fshore/audiobooks"
     alias books="cd /fshore/books"
-    alias cl="/home/loon/bin/cleanup.sh"
+    alias cl="/home/loon/.bin/cleanup.sh"
     alias cla="tv; cl; anime; cl; cd ~"
     alias media="cd /fshore"
     alias movies="cd /fshore/movies/"
@@ -60,8 +60,8 @@ if status is-interactive
     alias wtfcl="tv; cl; anime; cl; cd ~"
 
     # nix shortcuts
-    alias upgrade='cd ~/styx; sudo nixos-rebuild switch --flake .#styx'
-    alias rebuild='cd ~/styx; sudo nixos-rebuild switch --flake .#styx'
+    alias upgrade='cd ~/styx; sudo nixos-rebuild switch --flake .'
+    alias rebuild='cd ~/styx; sudo nixos-rebuild switch --flake .'
     alias update='cd ~/styx; nix flake update'
     alias flake='cd ~/styx; nix flake update'
     alias clean='sudo nix profile wipe-history --profile /nix/var/nix/profiles/system  --older-than 7d'

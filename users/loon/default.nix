@@ -28,4 +28,9 @@
 
   programs.home-manager.enable = true;
   nixpkgs.config.allowUnfree = true;
+
+  home.file.".bin" = {
+    source = ../../hosts/tartarus/bin;
+    recursive = true;
+  };
 }

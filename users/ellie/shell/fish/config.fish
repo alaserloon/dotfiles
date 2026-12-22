@@ -60,8 +60,8 @@ if status is-interactive
     alias wtfcl="tv; cl; anime; cl; cd ~"
 
     # nix shortcuts
-    alias install='cd ~/erebus; sudo nixos-rebuild switch --flake #erebus'
-    alias rebuild='cd ~/erebus; sudo nixos-rebuild switch --flake #erebus'
+    alias install='cd ~/erebus; sudo nixos-rebuild switch --flake .#erebus'
+    alias rebuild='cd ~/erebus; sudo nixos-rebuild switch --flake .#erebus'
     alias update='cd ~/erebus; nix flake update'
     alias flake='cd ~/erebus; nix flake update'
     alias clean='sudo nix profile wipe-history --profile /nix/var/nix/profiles/system  --older-than 7d'

@@ -113,6 +113,7 @@ osman.wtf runs Ubuntu until cutover:
 - `hosts/tartarus/hardware-configuration.nix` device paths are guesses; swap in real UUIDs after install.
 - Docker suite lives in `hosts/tartarus/containers/`: master `docker-compose.yml` wires jellyfin (8096), immich (2283, plus redis and ML), nextcloud (8080, plus mariadb); per-service dirs cover audiobookshelf, calibre, ddns-updater, downloader (gluetun + qbittorrent), minecraft-java, and starr (radarr/sonarr/prowlarr/flaresolverr). Deploy by copying the suite to `~/Docker/` on tartarus; paths are loon-relative. The PUID/PGID inconsistency between services (qbittorrent 1026/101 vs starr 1000/1000) is preserved verbatim from the running Ubuntu setup.
 - Bin scripts live in `hosts/tartarus/bin/` (11 files: cleanup scripts, hbclidir, restore-alias, dockstart, nvenc/x265 encode profiles) and are wired into loon's `.bin/` via `home.file`. A backup copy sits at `/fshore/backups/bin`.
+- `hosts/tartarus/dockcheck.nix` packages mag37/dockcheck (v0.8.4) as the `dockcheck` command — checks running containers for image updates and can apply them; its runtime deps regctl and jq are in packages.nix.
 - Native services still to port at cutover: bazarr (`/opt/bazarr`), readarr (`/opt/Readarr`), calibre-server (books on fshore), enshrouded game server, minecraft run.sh, noip2, samba, nordvpn/openvpn, postfix, ufw → firewall, earlyoom.
 - The Ubuntu account is `troy`; the NixOS account is `loon` — use the sed rename trick above to move configs over.
 
