@@ -8,6 +8,8 @@ if status is-interactive
     direnv hook fish | source
     atuin init fish | source
     starship preset catppuccin-powerline -o ~/.config/starship.toml
+    sed -i 's/^\$username/&$hostname/' ~/.config/starship.toml
+    printf '%s\n' '' '[hostname]' 'ssh_only = false' 'style = "bg:red fg:crust"' 'format = "[@$hostname ]($style)"' >>~/.config/starship.toml
 
     # config PATH
     # homebrew apps should take precedence

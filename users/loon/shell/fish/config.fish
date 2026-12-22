@@ -8,6 +8,8 @@ if status is-interactive
     direnv hook fish | source
     atuin init fish | source
     starship preset catppuccin-powerline -o ~/.config/starship.toml --force
+    sed -i 's/^\$username/&$hostname/' ~/.config/starship.toml
+    printf '%s\n' '' '[hostname]' 'ssh_only = false' 'style = "bg:red fg:crust"' 'format = "[@$hostname ]($style)"' >>~/.config/starship.toml
 
     # config PATH
     # homebrew apps should take precedence
@@ -54,7 +56,7 @@ if status is-interactive
     alias media="cd /fshore"
     alias movies="cd /fshore/movies/"
     alias tv="cd /fshore/tv-series/"
-    alias wtf="ssh -t troy@192.168.50.39; cd /fshore; bash --login"
+    alias wtf="ssh -t loon@tartarus; cd /fshore; bash --login"
     alias wtfcl="tv; cl; anime; cl; cd ~"
 
     # nix shortcuts
