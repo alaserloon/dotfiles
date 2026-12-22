@@ -3,6 +3,7 @@
 {
   imports = [
     ./boot.nix
+    ./dockcheck.nix
     ./packages.nix
     ./services.nix
     ./settings.nix
@@ -16,6 +17,8 @@
   # ddns-updater, nextcloud, calibre, qbittorrent/gluetun, jellyfin,
   # flaresolverr, sonarr, prowlarr, audiobookshelf, immich, minecraft, radarr.
   networking.firewall.allowedTCPPorts = [
+    2049 # nfsd (clients: styx, elysium, erebus mount /fshore over NFS)
+    111 # rpcbind (NFSv3 portmap for mountd lookups)
     8000
     8080
     8083
@@ -29,7 +32,7 @@
     25565
     7878
   ];
-  networking.firewall.allowedUDPPorts = [ 6881 40000 ]; # gluetun VPN + qBittorrent
+  networking.firewall.allowedUDPPorts = [ 111 6881 40000 ]; # rpcbind + gluetun VPN + qBittorrent
 
   # tartarus is the NFS server for /fshore, so its address must stay stable:
   # styx, elysium, and erebus all mount it at 192.168.50.39. Static config

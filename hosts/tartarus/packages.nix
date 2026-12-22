@@ -10,9 +10,17 @@
     nfs-utils
     nvme-cli
     parted
+    regctl
     restic
     tmux
     wget
     zfs
+    starship
+    zoxide
+    direnv
+    atuin
+    eza
+    ripgrep
+    kitty
   ];
 }
