@@ -5,7 +5,7 @@ services:
     container_name: radarr
     environment:
       - PUID=1000
-      - PGID=1000
+      - PGID=100
       - TZ=America/Chicago
     volumes:
       - /home/loon/Docker/starr/radarr/config:/config
@@ -21,7 +21,7 @@ services:
     container_name: sonarr
     environment:
       - PUID=1000
-      - PGID=1000
+      - PGID=100
       - TZ=America/Chicago
     volumes:
       - /home/loon/Docker/starr/sonarr/config:/config
@@ -37,7 +37,7 @@ services:
     container_name: prowlarr
     environment:
       - PUID=1000
-      - PGID=1000
+      - PGID=100
       - TZ=America/Chicago
     dns:
       - 8.8.8.8

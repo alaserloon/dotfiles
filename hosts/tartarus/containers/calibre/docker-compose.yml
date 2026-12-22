@@ -5,7 +5,7 @@ services:
     container_name: calibre-web-automated
     environment:
       - PUID=1000
-      - PGID=1000
+      - PGID=100
       - TZ=America/Chicago
     volumes:
       - /home/loon/Docker/calibre/config:/config
