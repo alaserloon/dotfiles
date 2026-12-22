@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # Error saving credentials: error storing credentials - err: exit status 1, out: `error getting credentials - err: exit status 2: gpg: decryption failed: No secret key`
 # Docker boots using root. You can use these steps to restart docker in user land.
 
