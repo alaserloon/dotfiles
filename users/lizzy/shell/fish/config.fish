@@ -59,6 +59,10 @@ if status is-interactive
     alias wtf="ssh -t troy@192.168.50.39; cd /fshore; bash --login"
     alias wtfcl="tv; cl; anime; cl; cd ~"
 
+    # ssh to other hosts
+    alias loon='ssh loon@styx'
+    alias ellie='ssh ellie@erebus'
+
     # nix shortcuts
     alias install='cd ~/styx; sudo nixos-rebuild switch --flake .#elysium'
     alias rebuild='cd ~/styx; sudo nixos-rebuild switch --flake .#elysium'
