@@ -7,7 +7,7 @@ if status is-interactive
     zoxide init fish | source
     direnv hook fish | source
     atuin init fish | source
-    starship preset catppuccin-powerline -o ~/.config/starship.toml
+    starship preset catppuccin-powerline -o ~/.config/starship.toml --force
     sed -i 's/^\$username/&$hostname/' ~/.config/starship.toml
     printf '%s\n' '' '[hostname]' 'ssh_only = false' 'style = "bg:red fg:crust"' 'format = "[@$hostname ]($style)"' >>~/.config/starship.toml
 
