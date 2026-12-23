@@ -22,6 +22,11 @@
   };
 
   services = {
+    openssh = {
+      enable = true;
+      openFirewall = true;
+    };
+
     xserver = {
       enable = true;
       videoDrivers = [ "nvidia" ];
